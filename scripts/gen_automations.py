@@ -32,7 +32,7 @@ CHECKS = {
     "uderzhaniya_monitor": (OZ, "uderzhaniya_monitor.yml", 30),
     "prices_snapshot_chat": (OZ, "price_screenshot.yml", 30),
     "calendar_sync":   (SELF, "main.yml", 30),
-    "stock_1c_alerts":       (OZ, "ostatki_monitor.yml", 30),
+    # stock_1c_alerts (дневные остатки ИП из почты) перенесено в n8n f0obzjp12gi4wNNc; ostatki_monitor.yml отключён.
     "wb_ff_lowstock":        (OZ, "wb_ff_lowstock.yml", 30),
     "wb_paid_storage":       (OZ, "wb_paid_storage_watch.yml", 200),
 }
@@ -341,6 +341,7 @@ def update_continuity_archive(data):
 N8N_CHECKS = {'price_wb': ['eOJAWTlgXtZBwIPJ', 3], 'price_watchdog': ['4XHP8gqRcTWGR8LZ', 30], 'unanswered_qa_monitor': ['R8x57gHdbp4A7RYD', 4], 'reviews_weekly': ['3oxxCbBaLIT6ITQL', 28], 'reviews_archive': ['3oxxCbBaLIT6ITQL', 28], 'gab_unit': ['dSxunW3dt5TpcNZb', 7], 'gab_oz_card': ['SjwRoQCRBllf8om0', 30], 'arrivals': ['jEn2seCVh1XlqkVc', 30], 'dategot_sync_n8n_20261119': ['dXJlpENkRQ0CEpda', 12], 'mail_forward_n8n_20261119': ['LxAAMuHLDsrvyJoi', 1], 'ga_cert_monitor': ['dwiak6nGkkFx7JdZ', 200], 'ga_offer': ['tqALHHSSHHdXf929', 3], 'ga_report_alert': ['ubPaNtrpARTtkc5U', 4], 'ga_notifications_monitor': ['Lv6Q6eKBi5na3FHk', 1], 'ga_cards_status_monitor': ['XnZojrVU76Ato8Qk', 30], 'ga_parity_monitor': ['ekU6bakxvo704Zzq', 30], 'newcomers_monitor': ['O2CQYfWAgZSlwUJk', 30], 'plesen': ['8LMzBViIfuBqbxQO', 150], 'dm_prices': ['fkl7F5jB2uJHIRwb', 30], 'price_history_n8n_20261119': ['JIGzZSPtaMRT4gbF', 30], 'wb_search_positions': ['pVe3jJdcr0Kse1cF', 28], 'oz_search_positions': ['oW0mLAopPBkYTHf3', 24], 'search_positions_watchdog_20261119': ['9WgDdRI7W6ygT8gh', 1], 'analyst_queue_n8n_20261119': ['doTPqr80gnQu7qyo', 1], 'content_monitor_n8n_20261119': ['5KPVaUzt4GZw1o2X', 30], 'automation_result_guard_20261119': ['DxZZMkujxtn9gh1i', 1]}
 N8N_CHECKS['project_knowledge_sync'] = ['SBCuaej8uDsMlIWF', 1]
 N8N_CHECKS['ozon_key_watchdog'] = ['DtNuQAgdBX9rD0GF', 28]
+N8N_CHECKS['stock_1c_alerts'] = ['f0obzjp12gi4wNNc', 84]
 
 def n8n_api(path):
     key=os.environ.get('N8N_API_KEY','').strip()
@@ -403,7 +404,10 @@ def main():
     }
     for it in data["items"]:
         mm = CHECKS.get(it["id"]) or CHECK_EXTRA.get(it["id"])
-        if mm:
+        nm_pre = N8N_CHECKS.get(it["id"])
+        if nm_pre:
+            it["check_url"] = 'http://82.148.225.41:5678/workflow/' + nm_pre[0]
+        elif mm:
             it["check_url"] = f"https://github.com/{mm[0]}/actions/workflows/{mm[1]}"
         else:
             it.pop("check_url", None)
