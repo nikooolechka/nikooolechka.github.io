@@ -244,6 +244,30 @@ def update_services(data):
             except Exception:
                 s['value'],s['note']='доступ не подтверждён','проверка авторизации не прошла; причина в журнале'
                 s['dot'],s['level']='wip','warn'
+        elif nm == "Ozon ключ":
+            try:
+                _ozp = os.path.join(HERE, "ozon-key-last.json")
+                if os.path.isfile(_ozp):
+                    _oz = json.load(open(_ozp, encoding="utf-8"))
+                    _exp = _oz.get("expires_at") or ""
+                    _dl = _oz.get("days_left")
+                    _exp_h = datetime.fromisoformat(_exp).strftime("%d.%m.%Y") if _exp else "?"
+                    if _oz.get("auth_error"):
+                        s["value"] = "ключ не работает"
+                        s["note"] = f"Seller API · HTTP {_oz.get('http_status')} · срочно заменить"
+                        s["dot"], s["level"] = "broken", "bad"
+                    elif _oz.get("api_alive"):
+                        s["value"] = f"до {_exp_h}"
+                        s["note"] = f"Seller API · ост. {_dl} дн." if _dl is not None else "Seller API"
+                        if _dl is not None and _dl <= 3:
+                            s["dot"], s["level"] = "broken", "bad"
+                        elif _dl is not None and _dl <= 14:
+                            s["dot"], s["level"] = "wip", "warn"
+                        else:
+                            s["dot"], s["level"] = "ok", ""
+                    print("  Ozon ключ:", s["value"], s["note"])
+            except Exception as e:
+                print("  ozon key:", str(e)[:70])
         elif nm == "GitHub Actions":
             # GitHub убил billing-эндпоинт (404). Считаем сами: сумма длительностей
             # прогонов ПРИВАТНЫХ репо за текущий месяц, каждый округляем вверх до минуты
@@ -314,8 +338,9 @@ def update_continuity_archive(data):
 
 
 
-N8N_CHECKS = {'price_wb': ['eOJAWTlgXtZBwIPJ', 3], 'price_watchdog': ['4XHP8gqRcTWGR8LZ', 30], 'unanswered_qa_monitor': ['R8x57gHdbp4A7RYD', 4], 'reviews_weekly': ['3oxxCbBaLIT6ITQL', 28], 'reviews_archive': ['3oxxCbBaLIT6ITQL', 28], 'gab_unit': ['dSxunW3dt5TpcNZb', 7], 'gab_oz_card': ['SjwRoQCRBllf8om0', 30], 'arrivals': ['jEn2seCVh1XlqkVc', 30], 'dategot_sync_n8n_20261119': ['dXJlpENkRQ0CEpda', 3], 'mail_forward_n8n_20261119': ['LxAAMuHLDsrvyJoi', 1], 'ga_claims_mail': ['LxAAMuHLDsrvyJoi', 1], 'ga_cert_monitor': ['dwiak6nGkkFx7JdZ', 200], 'ga_offer': ['tqALHHSSHHdXf929', 3], 'ga_report_alert': ['ubPaNtrpARTtkc5U', 4], 'ga_notifications_monitor': ['Lv6Q6eKBi5na3FHk', 1], 'ga_cards_status_monitor': ['XnZojrVU76Ato8Qk', 30], 'ga_parity_monitor': ['ekU6bakxvo704Zzq', 30], 'newcomers_monitor': ['O2CQYfWAgZSlwUJk', 30], 'plesen': ['8LMzBViIfuBqbxQO', 150], 'dm_prices': ['fkl7F5jB2uJHIRwb', 30], 'price_history_n8n_20261119': ['JIGzZSPtaMRT4gbF', 30], 'wb_search_positions': ['pVe3jJdcr0Kse1cF', 28], 'oz_search_positions': ['oW0mLAopPBkYTHf3', 24], 'search_positions_watchdog_20261119': ['9WgDdRI7W6ygT8gh', 1], 'analyst_queue_n8n_20261119': ['doTPqr80gnQu7qyo', 1], 'content_monitor_n8n_20261119': ['5KPVaUzt4GZw1o2X', 30], 'automation_result_guard_20261119': ['DxZZMkujxtn9gh1i', 1]}
+N8N_CHECKS = {'price_wb': ['eOJAWTlgXtZBwIPJ', 3], 'price_watchdog': ['4XHP8gqRcTWGR8LZ', 30], 'unanswered_qa_monitor': ['R8x57gHdbp4A7RYD', 4], 'reviews_weekly': ['3oxxCbBaLIT6ITQL', 28], 'reviews_archive': ['3oxxCbBaLIT6ITQL', 28], 'gab_unit': ['dSxunW3dt5TpcNZb', 7], 'gab_oz_card': ['SjwRoQCRBllf8om0', 30], 'arrivals': ['jEn2seCVh1XlqkVc', 30], 'dategot_sync_n8n_20261119': ['dXJlpENkRQ0CEpda', 3], 'mail_forward_n8n_20261119': ['LxAAMuHLDsrvyJoi', 1], 'ga_cert_monitor': ['dwiak6nGkkFx7JdZ', 200], 'ga_offer': ['tqALHHSSHHdXf929', 3], 'ga_report_alert': ['ubPaNtrpARTtkc5U', 4], 'ga_notifications_monitor': ['Lv6Q6eKBi5na3FHk', 1], 'ga_cards_status_monitor': ['XnZojrVU76Ato8Qk', 30], 'ga_parity_monitor': ['ekU6bakxvo704Zzq', 30], 'newcomers_monitor': ['O2CQYfWAgZSlwUJk', 30], 'plesen': ['8LMzBViIfuBqbxQO', 150], 'dm_prices': ['fkl7F5jB2uJHIRwb', 30], 'price_history_n8n_20261119': ['JIGzZSPtaMRT4gbF', 30], 'wb_search_positions': ['pVe3jJdcr0Kse1cF', 28], 'oz_search_positions': ['oW0mLAopPBkYTHf3', 24], 'search_positions_watchdog_20261119': ['9WgDdRI7W6ygT8gh', 1], 'analyst_queue_n8n_20261119': ['doTPqr80gnQu7qyo', 1], 'content_monitor_n8n_20261119': ['5KPVaUzt4GZw1o2X', 30], 'automation_result_guard_20261119': ['DxZZMkujxtn9gh1i', 1]}
 N8N_CHECKS['project_knowledge_sync'] = ['SBCuaej8uDsMlIWF', 1]
+N8N_CHECKS['ozon_key_watchdog'] = ['DtNuQAgdBX9rD0GF', 28]
 
 def n8n_api(path):
     key=os.environ.get('N8N_API_KEY','').strip()
@@ -339,22 +364,32 @@ def n8n_result_error(ex):
                     if j.get('ok')is False or j.get('error')or j.get('apiError')or (isinstance(j.get('failed'),int)and j['failed']>0):return 'исполнитель не подтвердил конечный результат'
                     if j.get('status')in ['waiting_api_window','api_rate_limited','waiting_shared_api_window']:return 'получение данных продолжается с учётом лимита API'
     return ''
-def check_n8n(wid,max_age_h):
+def n8n_observation(wid,max_age_h):
     try:
         w=n8n_api('workflows/'+wid)
-        if not w.get('active'):return ('broken','процесс n8n выключен')
-        runs=n8n_api('executions?workflowId='+wid+'&limit=2').get('data',[])
-        if not runs:return ('wip','новый процесс; штатный запуск ещё не наблюдался')
+        if not w.get('active'):return {'status':'broken','reason':'процесс n8n выключен','consecutive_failures':0}
+        runs=n8n_api('executions?workflowId='+wid+'&limit=10').get('data',[])
+        if not runs:return {'status':'wip','reason':'новый процесс; штатный запуск ещё не наблюдался'}
         latest=runs[0]
-        if latest.get('status')in ['running','waiting','new']:
-            if len(runs)<2:return ('wip','идёт проверка')
-            latest=runs[1]
         when=datetime.fromisoformat(latest['startedAt'].replace('Z','+00:00'))
-        if (datetime.now(timezone.utc)-when).total_seconds()>max_age_h*3600:return ('broken','нет своевременного запуска n8n')
-        ex=n8n_api('executions/'+str(latest['id'])+'?includeData=true');err=n8n_result_error(ex)
-        if err:return ('wip'if err.startswith('получение')else'broken',err)
-        return ('ok','n8n: результат проверен '+when.astimezone(timezone(timedelta(hours=3))).strftime('%d.%m %H:%M'))
-    except Exception:return ('wip','доступ к проверке n8n не подтверждён')
+        if (datetime.now(timezone.utc)-when).total_seconds()>max_age_h*3600:return {'status':'broken','reason':'нет своевременного запуска n8n','consecutive_failures':0}
+        if latest.get('status')in ['running','waiting','new']:
+            return {'status':'wip','reason':'текущий прогон ещё выполняется','execution_id':str(latest['id'])}
+        ids=[];reason=''
+        for run in runs:
+            if run.get('status')in ['running','waiting','new']:break
+            ex=n8n_api('executions/'+str(run['id'])+'?includeData=true');err=n8n_result_error(ex)
+            if not ids and err.startswith('получение'):return {'status':'wip','reason':err,'execution_id':str(run['id'])}
+            if not err or err.startswith('получение'):break
+            ids.append(str(run['id']))
+            if not reason:reason=err
+            if len(ids)>=3:break
+        if ids:return {'status':'broken','reason':reason,'execution_id':ids[0],'consecutive_failures':len(ids),'failure_execution_ids':ids}
+        return {'status':'ok','reason':'n8n: результат проверен '+when.astimezone(timezone(timedelta(hours=3))).strftime('%d.%m %H:%M'),'execution_id':str(latest['id']),'consecutive_failures':0}
+    except Exception:return {'status':'wip','reason':'доступ к проверке n8n не подтверждён'}
+
+def check_n8n(wid,max_age_h):
+    o=n8n_observation(wid,max_age_h);return o['status'],o['reason']
 
 def main():
     data = json.load(open(DOCS, encoding="utf-8"))
@@ -375,6 +410,8 @@ def main():
     for it in data["items"]:
         if it.get("status") == "paused":
             continue  # приостановлено вручную — авто-обновлялка НЕ трогает
+        if it.get("acceptance_pending"):
+            continue  # новая сквозная приёмка не заменяется старым зелёным запуском
         nm=N8N_CHECKS.get(it['id'])
         if nm:
             it['status'],it['reason']=check_n8n(*nm)
