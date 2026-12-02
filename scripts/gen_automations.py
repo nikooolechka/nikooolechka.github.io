@@ -259,9 +259,9 @@ def update_services(data):
                     elif _oz.get("api_alive"):
                         s["value"] = f"до {_exp_h}"
                         s["note"] = f"Seller API · ост. {_dl} дн." if _dl is not None else "Seller API"
-                        if _dl is not None and _dl <= 3:
+                        if _dl is not None and _dl <= 1:
                             s["dot"], s["level"] = "broken", "bad"
-                        elif _dl is not None and _dl <= 14:
+                        elif _dl is not None and _dl <= 4:
                             s["dot"], s["level"] = "wip", "warn"
                         else:
                             s["dot"], s["level"] = "ok", ""
