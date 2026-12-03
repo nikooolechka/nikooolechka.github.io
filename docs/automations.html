@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
 <title>Автоматизации · АС Фарм</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
+    color-scheme:dark;
     --bg:#07080d; --ink:#eef2f7; --mut:#8b97ab; --faint:#5c677a;
     --glass:rgba(20,24,34,.55); --glass2:rgba(26,31,44,.9); --stroke:rgba(255,255,255,.07);
     --ok:#33e39a; --broken:#ff5a6a; --wip:#ffca4a; --plan:#6aa8ff; --paused:#ff8c2a;
@@ -58,12 +60,15 @@
   .plans .ph{flex:0 0 auto;display:flex;align-items:center;gap:9px;margin-bottom:10px}
   .plans .ph b{font-family:"Manrope";font-weight:700;font-size:14.5px}
   .plans .ph .cnt{font-size:12px;color:var(--faint)}
-  .planlist{contain:size;flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:4px}
+  .planlist{contain:size;flex:1 1 auto;min-height:0;overflow-y:auto;padding-right:4px;background:transparent;
+            scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent}
   .drift{margin:14px 0 0;background:rgba(255,90,106,.1);border:1px solid rgba(255,90,106,.4);border-radius:12px;
          padding:11px 15px;color:#ffb3ba;font-size:12.5px;line-height:1.5}
   .drift b{color:#fff}
-  .planlist::-webkit-scrollbar{width:7px}
-  .planlist::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:8px}
+  .planlist::-webkit-scrollbar{width:6px;background:transparent}
+  .planlist::-webkit-scrollbar-track,.planlist::-webkit-scrollbar-track-piece,.planlist::-webkit-scrollbar-corner{background:transparent}
+  .planlist::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:8px}
+  .planlist::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28)}
   .prow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid rgba(255,255,255,.05)}
   .prow:first-child{border-top:0}
   .prow .pnm{font-weight:500;font-size:13.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
