@@ -68,9 +68,9 @@ def build_events(posts, today):
             ev.append(dict(date=_d(ch["vc"]["posted_at"]), channel="vc",
                            title=p["title"], id=p["id"], status="published", time=_t(ch["vc"]["posted_at"])))
 
-    # --- БУДУЩЕЕ ВК: 1/день, следующие неопубликованные по порядку ---
+    # --- БУДУЩЕЕ ВК: 1/день, следующие неопубликованные (и неархивные) по порядку ---
     vk_done = {e["id"] for e in ev if e["channel"] == "vk"}
-    vk_queue = [p for p in posts if p["id"] not in vk_done]
+    vk_queue = [p for p in posts if p["id"] not in vk_done and not p.get("channels", {}).get("vk", {}).get("archived")]
     last_vk = max([e["date"] for e in ev if e["channel"] == "vk"], default=today - timedelta(days=1))
     d = max(last_vk + timedelta(days=VK_EVERY_DAYS), today)
     for p in vk_queue:
@@ -96,7 +96,8 @@ def build_events(posts, today):
     last_pub = max([_d(p["channels"]["dzen"]["published_at"]) for p in pubd], default=None)
     dd = max(today, last_pub + timedelta(days=DZEN_EVERY_DAYS)) if last_pub else today
     for p in posts:
-        if p["channels"].get("dzen", {}).get("published_at"):
+        dz = p.get("channels", {}).get("dzen", {})
+        if dz.get("published_at") or dz.get("archived"):
             continue
         ev.append(dict(date=dd, channel="dzen", title=p["title"], id=p["id"],
                        status="planned", time="—"))
@@ -104,7 +105,7 @@ def build_events(posts, today):
 
     # --- БУДУЩЕЕ VC: РАЗ В 30 ДНЕЙ от фактической последней публикации ---
     vc_done = {e["id"] for e in ev if e["channel"] == "vc"}
-    vc_queue = [p for p in posts if p["id"] not in vc_done]
+    vc_queue = [p for p in posts if p["id"] not in vc_done and not p.get("channels", {}).get("vc", {}).get("archived")]
     last_vc = max([e["date"] for e in ev if e["channel"] == "vc"], default=None)
     vc_date = (last_vc + timedelta(days=VC_EVERY_DAYS)) if last_vc else today
     for p in vc_queue[:3]:  # ближайшие 3 цикла (~3 месяца)
@@ -142,7 +143,7 @@ def build_events(posts, today):
     last_tg = max([e["date"] for e in ev if e["channel"] == "tg"], default=today - timedelta(days=1))
     td = max(last_tg + timedelta(days=TG_EVERY_DAYS), today)
     for p in posts:
-        if p["id"] in tg_done:
+        if p["id"] in tg_done or p.get("channels", {}).get("tg", {}).get("archived"):
             continue
         ev.append(dict(date=td, channel="tg", title=p["title"], id=p["id"],
                        status="planned", time=TG_TIME))

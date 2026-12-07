@@ -65,3 +65,15 @@ def test_next_unreleased_dzen(sample):
     assert q.next_unreleased_dzen(posts)["id"] == "a"
     q.release_dzen(posts[0], "2026-06-15T00:00:00+00:00")
     assert q.next_unreleased_dzen(posts)["id"] == "b"
+
+
+def test_archived_posts_are_skipped_per_channel(sample):
+    posts = q.load(sample)
+    posts[0]["channels"]["vk"]["archived"] = True
+    posts[0]["channels"]["dzen"]["archived"] = True
+    assert q.next_unposted(posts, "vk")["id"] == "b"
+    assert [p["id"] for p in q.iter_unposted(posts, "vk")] == ["b"]
+    assert q.last_posted_at(posts, "vk") is None
+    assert q.next_unreleased_dzen(posts)["id"] == "b"
+    # Другой канал (vc) не затронут
+    assert q.next_unposted(posts, "vc")["id"] == "a"

@@ -208,9 +208,14 @@ def end_of_next_month(today):
 
 
 def needed_count(posts, today):
-    horizon = (end_of_next_month(today) - today).days  # ВК = 1/день
-    unposted = sum(1 for p in posts if not p.get("channels", {}).get("vk", {}).get("posted_at"))
-    return max(0, horizon - unposted)
+    horizon = (end_of_next_month(today) - today).days  # ВК/TG = 1/день
+    unposted_vk = sum(1 for p in posts
+                      if not p.get("channels", {}).get("vk", {}).get("posted_at")
+                      and not p.get("channels", {}).get("vk", {}).get("archived"))
+    unposted_tg = sum(1 for p in posts
+                      if not p.get("channels", {}).get("tg", {}).get("posted_at")
+                      and not p.get("channels", {}).get("tg", {}).get("archived"))
+    return max(0, horizon - min(unposted_vk, unposted_tg))
 
 
 # РАЗНООБРАЗНЫЕ тематические сцены обложек (согласованный стиль владельца 2026-06-27):

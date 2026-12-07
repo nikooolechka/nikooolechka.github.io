@@ -42,20 +42,26 @@ def save(posts: list, path: str = None) -> None:
         json.dump(posts, f, ensure_ascii=False, indent=2)
 
 
-# --- VK / VC ---
+# --- VK / VC / TG ---
+
+def _is_archived(post: dict, channel: str) -> bool:
+    return bool(post.get("channels", {}).get(channel, {}).get("archived"))
+
 
 def next_unposted(posts: list, channel: str):
     for post in posts:
-        if not post["channels"].get(channel, {}).get("posted_at"):
+        ch = post["channels"].get(channel, {})
+        if not ch.get("posted_at") and not ch.get("archived"):
             return post
     return None
 
 
 def iter_unposted(posts: list, channel: str):
-    """Все ещё не опубликованные в канал посты, по порядку очереди.
+    """Все ещё не опубликованные (и неархивные) в канал посты, по порядку очереди.
     Нужен, чтобы при сбое на одном посте перейти к следующему, а не застрять."""
     for post in posts:
-        if not post["channels"].get(channel, {}).get("posted_at"):
+        ch = post["channels"].get(channel, {})
+        if not ch.get("posted_at") and not ch.get("archived"):
             yield post
 
 
@@ -98,7 +104,8 @@ def dzen_released(posts: list) -> list:
 
 def next_unreleased_dzen(posts: list):
     for post in posts:
-        if not post["channels"]["dzen"].get("released_at"):
+        dz = post["channels"].get("dzen", {})
+        if not dz.get("released_at") and not dz.get("archived"):
             return post
     return None
 
