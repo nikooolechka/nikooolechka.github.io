@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ==============================================================================
+# ⚠️ ВНИМАНИЕ ДЛЯ ИИ (2026-12-08): СТАРЫЙ ДАШБОРД НА GITHUB PAGES ЗАКРЫТ!
+# Актуальный дашборд: https://storage.yandexcloud.net/asfarm-analiz-pc/automations.html
+# Актуальные данные:  https://storage.yandexcloud.net/asfarm-analiz-pc/automations.json
+# Боевые скрипты работают на VPS (/root/asfarm_jobs/status_update.py + gen_automations.py + audit_guard.py)
+# под управлением n8n (wrrg3ynBeBbxY0Ob и DxZZMkujxtn9gh1i). Архив: АС-ФАРМ-СТРАХОВКА/code/yandex-cloud-dashboard/
+# НЕ правь docs/automations.json в этом репозитории — он помечен DEPRECATED!
+# ==============================================================================
 """Обновляет реальные статусы автоматизаций в docs/automations.json.
 Проверяет последние прогоны воркфлоу через GitHub API. Если упало — пишет причину.
 Запускается 2×/день (07:00 и 19:00 МСК). Секрет: STATUS_PAT (repo-scope, оба репо)."""
