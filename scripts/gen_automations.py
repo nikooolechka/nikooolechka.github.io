@@ -344,6 +344,7 @@ N8N_CHECKS['ozon_key_watchdog'] = ['DtNuQAgdBX9rD0GF', 28]
 N8N_CHECKS['stock_1c_alerts'] = ['f0obzjp12gi4wNNc', 14]
 N8N_CHECKS['min_stock_watchdog'] = ['SzNJBq7cRfKy62dc', 28]
 N8N_CHECKS['oz_returns_monitor'] = ['puUkdQPoF8TuVirJ', 84]
+N8N_CHECKS['price_dist_regions'] = ['7vLCZQc2wNi319pr', 800]
 
 def n8n_api(path):
     key=os.environ.get('N8N_API_KEY','').strip()
