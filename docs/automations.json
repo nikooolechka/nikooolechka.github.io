@@ -141,17 +141,26 @@
       "id": "price_dist_regions",
       "category": "Отчёты и данные",
       "name": "Цены покупок по регионам (Ozon + WB)",
-      "schedule": "помесячно",
+      "schedule": "ежемесячно 8–12 числа в 10:00 МСК (n8n)",
       "status": "ok",
       "reason": "",
       "launched": "2026-10-22",
-      "details": "<b>Что:</b> по каким ценам реально покупают — распределение заказов по ценовым диапазонам (25&#8202;₽) в разрезе регионов, по каждому товару. Ozon и WB на ОДНОЙ странице — переключатель маркетплейса сверху. Источники: выгрузка заказов Ozon + еженедельные отчёты реализации WB. Публичная ссылка (можно слать коллегам).",
+      "details": "<b>Задача (дословно):</b> «надо дополнить октябрем/ ноябрем и обновлять каждый месяц автоматизированно - Цены покупок по регионам — распределение заказов». <b>Что:</b> распределение фактических цен покупок по регионам (шаг 25&#8202;₽), Ozon и WB на одной странице. <b>Как:</b> n8n-процесс <code>7vLCZQc2wNi319pr</code> 8–12 числа каждого месяца в 10:00 МСК запускает <code>price_dist_regions.py</code> (ждёт закрытия недельного отчёта WB; повторные запуски без дублей). Источники: Ozon Seller API (FBO+FBS + акции «блогер») и WB Finance API (отчёты реализации, только РФ). Заливает HTML в Яндекс-бакет <code>asfarm-analiz-pc</code> с проверкой SHA-256, сам добавляет ссылку месяца сюда и шлёт итог владелице.",
       "links": [
         {
           "url": "https://storage.yandexcloud.net/asfarm-install-4d31f85f/ceny-regiony-sentyabr.html",
           "label": "сентябрь 2026"
+        },
+        {
+          "url": "https://storage.yandexcloud.net/asfarm-analiz-pc/ceny-regiony-2026-10.html",
+          "label": "октябрь 2026"
+        },
+        {
+          "url": "https://storage.yandexcloud.net/asfarm-analiz-pc/ceny-regiony-2026-11.html",
+          "label": "ноябрь 2026"
         }
-      ]
+      ],
+      "check_url": "http://82.148.225.41:5678/workflow/7vLCZQc2wNi319pr"
     },
     {
       "id": "monthly_content_autoprep",
