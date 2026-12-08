@@ -1,3 +1,8 @@
+> **⚠️ ВНИМАНИЕ (2026-12-08): Дашборд автоматизаций переехал в Яндекс Облако!**  
+> Старый `nikooolechka.github.io/automations.html` и `docs/automations.json` **больше не используются и не обновляются**.  
+> Единственный актуальный дашборд: **https://storage.yandexcloud.net/asfarm-analiz-pc/automations.html** (данные: `https://storage.yandexcloud.net/asfarm-analiz-pc/automations.json`, обновление через n8n `wrrg3ynBeBbxY0Ob` на VPS).  
+> В этом репозитории остаются только автопостер, календарь публикаций, RSS Дзена и `analiz.html`.
+
 # vc-asfarm-poster
 
 Мульти-канальный автопостер образовательного контента АС Фарм: **ВКонтакте + Дзен (RSS) + VC**.
