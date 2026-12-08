@@ -338,13 +338,125 @@ def update_continuity_archive(data):
 
 
 
-N8N_CHECKS = {'price_wb': ['eOJAWTlgXtZBwIPJ', 3], 'price_watchdog': ['4XHP8gqRcTWGR8LZ', 30], 'unanswered_qa_monitor': ['R8x57gHdbp4A7RYD', 4], 'reviews_weekly': ['3oxxCbBaLIT6ITQL', 28], 'reviews_archive': ['3oxxCbBaLIT6ITQL', 28], 'gab_unit': ['dSxunW3dt5TpcNZb', 7], 'gab_oz_card': ['SjwRoQCRBllf8om0', 30], 'arrivals': ['jEn2seCVh1XlqkVc', 30], 'dategot_sync_n8n_20261119': ['dXJlpENkRQ0CEpda', 12], 'mail_forward_n8n_20261119': ['LxAAMuHLDsrvyJoi', 1], 'ga_cert_monitor': ['dwiak6nGkkFx7JdZ', 200], 'ga_offer': ['tqALHHSSHHdXf929', 3], 'ga_report_alert': ['ubPaNtrpARTtkc5U', 4], 'ga_notifications_monitor': ['Lv6Q6eKBi5na3FHk', 1], 'ga_cards_status_monitor': ['XnZojrVU76Ato8Qk', 30], 'ga_parity_monitor': ['ekU6bakxvo704Zzq', 30], 'newcomers_monitor': ['O2CQYfWAgZSlwUJk', 30], 'plesen': ['8LMzBViIfuBqbxQO', 150], 'dm_prices': ['fkl7F5jB2uJHIRwb', 30], 'price_history_n8n_20261119': ['JIGzZSPtaMRT4gbF', 30], 'wb_search_positions': ['pVe3jJdcr0Kse1cF', 28], 'oz_search_positions': ['oW0mLAopPBkYTHf3', 24], 'search_positions_watchdog_20261119': ['9WgDdRI7W6ygT8gh', 1], 'analyst_queue_n8n_20261119': ['doTPqr80gnQu7qyo', 1], 'content_monitor_n8n_20261119': ['5KPVaUzt4GZw1o2X', 30], 'automation_result_guard_20261119': ['DxZZMkujxtn9gh1i', 1]}
-N8N_CHECKS['project_knowledge_sync'] = ['SBCuaej8uDsMlIWF', 1]
-N8N_CHECKS['ozon_key_watchdog'] = ['DtNuQAgdBX9rD0GF', 28]
-N8N_CHECKS['stock_1c_alerts'] = ['f0obzjp12gi4wNNc', 14]
-N8N_CHECKS['min_stock_watchdog'] = ['SzNJBq7cRfKy62dc', 28]
-N8N_CHECKS['oz_returns_monitor'] = ['puUkdQPoF8TuVirJ', 84]
-N8N_CHECKS['price_dist_regions'] = ['7vLCZQc2wNi319pr', 800]
+N8N_CHECKS = {
+    'price_wb': ['eOJAWTlgXtZBwIPJ', 3],
+    'price_watchdog': ['4XHP8gqRcTWGR8LZ', 30],
+    'dm_prices': ['fkl7F5jB2uJHIRwb', 30],
+    'price_history_n8n_20261119': ['JIGzZSPtaMRT4gbF', 30],
+    'oz_price_ranges': ['0Szez3lDEwQjBWRt', 3],
+    'unanswered_qa_monitor': ['R8x57gHdbp4A7RYD', 4],
+    'reviews_weekly': ['3oxxCbBaLIT6ITQL', 28],
+    'gab_unit': ['dSxunW3dt5TpcNZb', 7],
+    'gab_oz_card': ['SjwRoQCRBllf8om0', 30],
+    'arrivals': ['jEn2seCVh1XlqkVc', 30],
+    'dategot_sync_n8n_20261119': ['dXJlpENkRQ0CEpda', 12],
+    'ga_claims_mail': ['LxAAMuHLDsrvyJoi', 1],
+    'ga_cert_monitor': ['dwiak6nGkkFx7JdZ', 200],
+    'ga_offer': ['tqALHHSSHHdXf929', 3],
+    'ga_report_alert': ['ubPaNtrpARTtkc5U', 4],
+    'ga_notifications_monitor': ['Lv6Q6eKBi5na3FHk', 1],
+    'ga_cards_status_monitor': ['XnZojrVU76Ato8Qk', 30],
+    'ga_parity_monitor': ['ekU6bakxvo704Zzq', 30],
+    'newcomers_monitor': ['O2CQYfWAgZSlwUJk', 30],
+    'plesen': ['8LMzBViIfuBqbxQO', 150],
+    'wb_search_positions': ['pVe3jJdcr0Kse1cF', 28],
+    'oz_search_positions': ['oW0mLAopPBkYTHf3', 24],
+    'positions_morning_post': ['bNWunZ6khH3ruInT', 80],
+    'search_positions_watchdog_20261119': ['9WgDdRI7W6ygT8gh', 1],
+    'analiz_cards_bot': ['doTPqr80gnQu7qyo', 1],
+    'content_monitor_n8n_20261119': ['5KPVaUzt4GZw1o2X', 30],
+    'automation_result_guard_20261119': ['DxZZMkujxtn9gh1i', 1],
+    'afbot_heartbeat': ['nF8KkZY90ghqzB3R', 1],
+    'project_knowledge_sync': ['SBCuaej8uDsMlIWF', 1],
+    'ozon_key_watchdog': ['DtNuQAgdBX9rD0GF', 28],
+    'stock_1c_alerts': ['f0obzjp12gi4wNNc', 14],
+    'min_stock_watchdog': ['SzNJBq7cRfKy62dc', 28],
+    'oz_returns_monitor': ['puUkdQPoF8TuVirJ', 84],
+    'oz_returns_afbot': ['Imbe6vAOQlS51gtC', 28],
+    'price_dist_regions': ['7vLCZQc2wNi319pr', 800],
+    'price_dist_watchdog': ['4j6Z2neBh4jU4rVA', 800],
+}
+
+# Человекочитаемые имена для дочерних/сторожевых процессов, объединённых внутрь основных карточек
+# (используется audit_guard.py при отправке алертов, чтобы не светить технические ID)
+GUARD_NAMES = {
+    'price_watchdog': 'Сторож полноты и свежести цен',
+    'dm_prices': 'Цены Детского мира',
+    'price_history_n8n_20261119': 'История цен WB и Ozon',
+    'gab_oz_card': 'Габариты карточек Ozon',
+    'dategot_sync_n8n_20261119': 'Даты готовности F/G',
+    'ga_cert_monitor': 'ЗЯ — сроки сертификатов',
+    'ga_offer': 'ЗЯ — монитор оферты',
+    'ga_report_alert': 'ЗЯ — отчёт агента',
+    'ga_notifications_monitor': 'ЗЯ — уведомления кабинета',
+    'ga_cards_status_monitor': 'ЗЯ — статусы карточек',
+    'wb_search_positions': 'Позиции WB по ключам',
+    'oz_search_positions': 'Позиции Ozon по ключам',
+    'positions_morning_post': 'Утренняя сводка позиций Ozon и WB',
+    'search_positions_watchdog_20261119': 'Сторож сборов позиций Ozon и WB',
+    'content_monitor_n8n_20261119': 'Контроль запаса контента',
+    'afbot_heartbeat': 'Пульс удалённого ПК AF-BOT',
+    'ozon_key_watchdog': 'Сторож API-ключа Ozon',
+    'oz_returns_afbot': 'Ночной сбор заявок на вывоз Ozon (AF-BOT)',
+    'price_dist_watchdog': 'Сторож отчёта цен по регионам',
+}
+
+# Составные карточки дашборда: проверяем ВСЕ входящие процессы (основной + дочерние + сторож),
+# чтобы не плодить лишние карточки и при этом честно показывать сбой любого компонента.
+CARD_GROUPS = {
+    'price_wb': [
+        ('WB/Ozon/ЯМ', 'n8n', ('eOJAWTlgXtZBwIPJ', 3)),
+        ('ДМ', 'n8n', ('fkl7F5jB2uJHIRwb', 30)),
+        ('История', 'n8n', ('JIGzZSPtaMRT4gbF', 30)),
+        ('Сторож цен', 'n8n', ('4XHP8gqRcTWGR8LZ', 30)),
+    ],
+    'search_positions': [
+        ('Ozon', 'n8n', ('oW0mLAopPBkYTHf3', 24)),
+        ('WB', 'n8n', ('pVe3jJdcr0Kse1cF', 28)),
+        ('Сводка', 'n8n', ('bNWunZ6khH3ruInT', 80)),
+        ('Сторож', 'n8n', ('9WgDdRI7W6ygT8gh', 1)),
+    ],
+    'reviews_weekly': [
+        ('WB', 'n8n', ('3oxxCbBaLIT6ITQL', 28)),
+        ('Ozon', 'gha', (OZ, 'oz_reviews_weekly.yml', 200)),
+    ],
+    'oferta': [
+        ('WB/Ozon', 'gha', (OZ, 'check.yml', 30)),
+        ('ЗЯ', 'n8n', ('tqALHHSSHHdXf929', 3)),
+    ],
+    'gab_unit': [
+        ('Юнитки', 'n8n', ('dSxunW3dt5TpcNZb', 7)),
+        ('Карточки Ozon', 'n8n', ('SjwRoQCRBllf8om0', 30)),
+        ('WB хранение', 'gha', (OZ, 'wb_gabariti_monitor.yml', 200)),
+    ],
+    'oz_returns_monitor': [
+        ('Монитор', 'n8n', ('puUkdQPoF8TuVirJ', 84)),
+        ('Ночной сбор', 'n8n', ('Imbe6vAOQlS51gtC', 28)),
+    ],
+    'ga_cabinet_monitors': [
+        ('Уведомления', 'n8n', ('Lv6Q6eKBi5na3FHk', 1)),
+        ('Карточки', 'n8n', ('XnZojrVU76Ato8Qk', 30)),
+        ('Отчёт агента', 'n8n', ('ubPaNtrpARTtkc5U', 4)),
+        ('Сертификаты', 'n8n', ('dwiak6nGkkFx7JdZ', 200)),
+    ],
+    'automation_result_guard_20261119': [
+        ('Контроль n8n', 'n8n', ('DxZZMkujxtn9gh1i', 1)),
+        ('Пульс AF-BOT', 'n8n', ('nF8KkZY90ghqzB3R', 1)),
+        ('Ключ Ozon', 'n8n', ('DtNuQAgdBX9rD0GF', 28)),
+    ],
+    'stock_1c_alerts': [
+        ('Почта ИП', 'n8n', ('f0obzjp12gi4wNNc', 14)),
+        ('Даты F/G', 'n8n', ('dXJlpENkRQ0CEpda', 12)),
+    ],
+    'poster': [
+        ('Постинг и сверка', 'gha', (SELF, 'main.yml', 30)),
+        ('Запас контента', 'n8n', ('5KPVaUzt4GZw1o2X', 30)),
+    ],
+    'price_dist_regions': [
+        ('Сбор', 'n8n', ('7vLCZQc2wNi319pr', 800)),
+        ('Сторож', 'n8n', ('4j6Z2neBh4jU4rVA', 800)),
+    ],
+}
 
 def n8n_api(path):
     key=os.environ.get('N8N_API_KEY','').strip()
@@ -395,20 +507,62 @@ def n8n_observation(wid,max_age_h):
 def check_n8n(wid,max_age_h):
     o=n8n_observation(wid,max_age_h);return o['status'],o['reason']
 
+
+def _primary_check_url(members):
+    if not members:
+        return None
+    _, kind, spec = members[0]
+    if kind == 'n8n':
+        return 'http://82.148.225.41:5678/workflow/' + spec[0]
+    if kind == 'gha':
+        return f"https://github.com/{spec[0]}/actions/workflows/{spec[1]}"
+    return None
+
+
+def check_card_group(members):
+    broken_parts, wip_parts, ok_parts = [], [], []
+    for label, kind, spec in members:
+        if kind == 'n8n':
+            res = check_n8n(*spec)
+        elif kind == 'gha':
+            res = check(*spec)
+        else:
+            continue
+        if res is None:
+            continue
+        st, rsn = res
+        if st == 'broken':
+            broken_parts.append(f"{label}: {rsn or 'ошибка'}")
+        elif st == 'wip':
+            wip_parts.append(f"{label}: {rsn or 'в работе'}")
+        elif st == 'ok':
+            ok_parts.append((label, rsn))
+    if broken_parts:
+        return ('broken', ' · '.join(broken_parts))
+    if wip_parts:
+        return ('wip', ' · '.join(wip_parts))
+    if ok_parts:
+        return ('ok', f"все процессы проверены ({len(ok_parts)}/{len(members)})")
+    return None
+
+
 def main():
     data = json.load(open(DOCS, encoding="utf-8"))
     update_services(data)
     update_continuity_archive(data)
-    # ссылка «Проверить прогон» на каждую карточку: страница последнего запуска её
-    # воркфлоу на GitHub (🟢 прошёл / 🔴 упал + время). Для ПК-парсеров цен (нет своего
-    # облачного воркфлоу) — ведём на «Сторож цен», который и проверяет их свежесть.
+    # ссылка «Проверить прогон» на каждую карточку: n8n workflow или страница воркфлоу на GitHub.
     CHECK_EXTRA = {
         "oz_reviews_auto": (OZ, "oz_reviews_weekly.yml"),
     }
     for it in data["items"]:
+        grp = CARD_GROUPS.get(it["id"])
         mm = CHECKS.get(it["id"]) or CHECK_EXTRA.get(it["id"])
         nm_pre = N8N_CHECKS.get(it["id"])
-        if nm_pre:
+        if grp:
+            url = _primary_check_url(grp)
+            if url:
+                it["check_url"] = url
+        elif nm_pre:
             it["check_url"] = 'http://82.148.225.41:5678/workflow/' + nm_pre[0]
         elif mm:
             it["check_url"] = f"https://github.com/{mm[0]}/actions/workflows/{mm[1]}"
@@ -419,6 +573,13 @@ def main():
             continue  # приостановлено вручную — авто-обновлялка НЕ трогает
         if it.get("acceptance_pending"):
             continue  # новая сквозная приёмка не заменяется старым зелёным запуском
+        grp = CARD_GROUPS.get(it["id"])
+        if grp:
+            res = check_card_group(grp)
+            if res is not None:
+                it["status"], it["reason"] = res
+                print(f"  {it['id']} [group]: {it['status']} {it['reason']}")
+            continue
         nm=N8N_CHECKS.get(it['id'])
         if nm:
             it['status'],it['reason']=check_n8n(*nm)
@@ -438,10 +599,12 @@ def main():
         print(f"  {it['id']}: {it['status']} {it['reason']}")
     # DRIFT-контроль: воркфлоу, которых НЕТ на дашборде (соседняя сессия могла добавить и забыть внести)
     IGNORE = {"oferta_probe.yml", "ym_probe.yml", "ym_probe2.yml", "automations_status.yml",
-              "pages-build-deployment", "ok_sync.yml",   # ok_sync покрыт карточкой «Автосверка календаря»
+              "pages-build-deployment", "ok_sync.yml",   # ok_sync покрыт объединённой карточкой «Автопостер контента»
               "digest_eval.yml",  # ручной тест качества классификатора дайджеста (по кнопке, не автомат)
+              "kb_refresh.yml",   # ручной запуск обновления базы знаний (workflow_dispatch)
+              "ostatki_watchdog.yml",  # расписание отключено, сторож переехал на CF Cron и влит в «Остатки 1С по запросу»
               "oz_reviews_freshness.yml", "monthly_dategot.yml", "dategot_fg_sync.yml",
-              "content_depth_alert.yml", "poster_sync_watchdog.yml"}  # монитор запаса контента и сторож постера влиты в объединённую карточку «Автопостер контента»; второй сторож Ozon-отзывов покрыт карточкой «Сторож свежести отзывов Ozon»
+              "content_depth_alert.yml", "poster_sync_watchdog.yml"}  # сторожа и дочерние процессы влиты в основные карточки
     known = {m[1] for m in CHECKS.values()}
     drift = []
     for repo in (OZ, SELF):
