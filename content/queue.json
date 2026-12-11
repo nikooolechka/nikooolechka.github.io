@@ -2303,12 +2303,15 @@
         "posted_at": "2026-10-01T11:41:57.126532+00:00",
         "url": "https://vk.com/wall-239602265_95"
       },
-      "dzen": {},
+      "dzen": {
+        "released_at": "2026-12-11T22:06:48.353974+00:00"
+      },
       "tg": {
         "posted_at": "2026-09-18T06:02:08.753845+00:00",
         "url": "https://t.me/asfarm_ru/100"
       }
-    }
+    },
+    "_image_url": "https://nikooolechka.github.io/images/auto-школа-и-детскии-сад-гиги.jpg"
   },
   {
     "title": "Как бережно очистить десны и первые зубки во время прорезывания",
@@ -4075,8 +4078,8 @@
         "url": null
       },
       "vk": {
-        "posted_at": null,
-        "url": null
+        "posted_at": "2026-12-11T22:07:07.627867+00:00",
+        "url": "https://vk.com/wall-239602265_117"
       },
       "dzen": {
         "released_at": null
@@ -4086,8 +4089,8 @@
         "url": null
       },
       "tg": {
-        "posted_at": null,
-        "url": null
+        "posted_at": "2026-12-11T22:07:08.708572+00:00",
+        "url": "https://t.me/asfarm_ru/161"
       }
     }
   },
