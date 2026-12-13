@@ -2304,7 +2304,8 @@
         "url": "https://vk.com/wall-239602265_95"
       },
       "dzen": {
-        "released_at": "2026-12-11T22:06:48.353974+00:00"
+        "released_at": "2026-12-11T22:06:48.353974+00:00",
+        "published_at": "2026-12-14T01:52:43+03:00"
       },
       "tg": {
         "posted_at": "2026-09-18T06:02:08.753845+00:00",
@@ -4158,8 +4159,8 @@
         "url": null
       },
       "tg": {
-        "posted_at": null,
-        "url": null
+        "posted_at": "2026-12-13T22:53:01.615512+00:00",
+        "url": "https://t.me/asfarm_ru/163"
       }
     }
   },
@@ -4213,8 +4214,8 @@
         "url": null
       },
       "vk": {
-        "posted_at": null,
-        "url": null
+        "posted_at": "2026-12-13T22:53:00.825450+00:00",
+        "url": "https://vk.com/wall-239602265_119"
       },
       "dzen": {
         "released_at": null
