@@ -1,6 +1,16 @@
 {
   "vk": {
-    "url": "https://vk.com/asfarm_ru"
+    "url": "https://vk.com/asfarm_ru",
+    "wcmp": {
+      "subs": {
+        "cur": 47.0,
+        "prev": 47.0
+      },
+      "views": {
+        "cur": 3275.0,
+        "prev": 3661.0
+      }
+    }
   },
   "dzen": {
     "subscribers": null,
@@ -16,9 +26,19 @@
   },
   "tg": {
     "subscribers": 101,
-    "posts": 140,
-    "views": 10477,
-    "url": "https://t.me/asfarm_ru"
+    "posts": 141,
+    "views": 10480,
+    "url": "https://t.me/asfarm_ru",
+    "wcmp": {
+      "subs": {
+        "cur": 102.57,
+        "prev": 107.0
+      },
+      "views": {
+        "cur": 10292.0,
+        "prev": 9925.0
+      }
+    }
   },
   "ok": {
     "subscribers": null,
