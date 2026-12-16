@@ -2356,12 +2356,15 @@
         "posted_at": "2026-10-03T06:01:02.861731+00:00",
         "url": "https://vk.com/wall-239602265_97"
       },
-      "dzen": {},
+      "dzen": {
+        "released_at": "2026-12-16T01:21:35.345945+00:00"
+      },
       "tg": {
         "posted_at": "2026-09-20T06:01:15.201038+00:00",
         "url": "https://t.me/asfarm_ru/102"
       }
-    }
+    },
+    "_image_url": "https://nikooolechka.github.io/images/auto-знакомство-ребенка-со-ст.jpg"
   },
   {
     "title": "Утренние и вечерние ритуалы: как правильно завершать и начинать день",
@@ -4225,8 +4228,8 @@
         "url": null
       },
       "tg": {
-        "posted_at": null,
-        "url": null
+        "posted_at": "2026-12-16T01:21:40.534380+00:00",
+        "url": "https://t.me/asfarm_ru/165"
       }
     }
   },
