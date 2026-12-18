@@ -2384,12 +2384,15 @@
         "posted_at": "2026-10-04T06:01:00.283110+00:00",
         "url": "https://vk.com/wall-239602265_98"
       },
-      "dzen": {},
+      "dzen": {
+        "released_at": "2026-12-18T06:00:19.908678+00:00"
+      },
       "tg": {
         "posted_at": "2026-09-21T06:01:05.314180+00:00",
         "url": "https://t.me/asfarm_ru/103"
       }
-    }
+    },
+    "_image_url": "https://nikooolechka.github.io/images/auto-утренние-и-вечерние-риту.jpg"
   },
   {
     "title": "Секреты игровой гигиены для малышей дома",
@@ -4296,8 +4299,8 @@
         "url": null
       },
       "tg": {
-        "posted_at": null,
-        "url": null
+        "posted_at": "2026-12-18T06:00:25.543807+00:00",
+        "url": "https://t.me/asfarm_ru/167"
       }
     }
   },
