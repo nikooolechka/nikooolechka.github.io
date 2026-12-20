@@ -2410,12 +2410,15 @@
         "posted_at": "2026-10-05T06:03:00.972167+00:00",
         "url": "https://vk.com/wall-239602265_99"
       },
-      "dzen": {},
+      "dzen": {
+        "released_at": "2026-12-20T06:00:20.461387+00:00"
+      },
       "tg": {
         "posted_at": "2026-09-22T06:02:03.227384+00:00",
         "url": "https://t.me/asfarm_ru/104"
       }
-    }
+    },
+    "_image_url": "https://nikooolechka.github.io/images/auto-секреты-игровои-гигиены-.jpg"
   },
   {
     "title": "Уход за молочными зубами с рождения: правила гигиены от бренда АС Фарм",
@@ -4365,8 +4368,8 @@
         "url": null
       },
       "tg": {
-        "posted_at": null,
-        "url": null
+        "posted_at": "2026-12-20T06:00:26.117308+00:00",
+        "url": "https://t.me/asfarm_ru/169"
       }
     }
   },
