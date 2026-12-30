@@ -2546,12 +2546,15 @@
         "posted_at": "2026-11-05T06:00:21.299148+00:00",
         "url": "https://vk.com/wall-239602265_106"
       },
-      "dzen": {},
+      "dzen": {
+        "released_at": "2026-12-30T06:00:21.509519+00:00"
+      },
       "tg": {
         "posted_at": "2026-09-27T06:01:24.626780+00:00",
         "url": "https://t.me/asfarm_ru/109"
       }
-    }
+    },
+    "_image_url": "https://nikooolechka.github.io/images/auto-особенности-ухода-за-зуб.jpg"
   },
   {
     "title": "Здоровые зубы с первых дней: уход за молочными зубами",
@@ -4716,8 +4719,8 @@
         "url": null
       },
       "tg": {
-        "posted_at": null,
-        "url": null
+        "posted_at": "2026-12-30T06:00:26.230359+00:00",
+        "url": "https://t.me/asfarm_ru/179"
       }
     }
   },
