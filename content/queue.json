@@ -2572,12 +2572,15 @@
         "posted_at": "2026-11-06T06:00:47.726388+00:00",
         "url": "https://vk.com/wall-239602265_107"
       },
-      "dzen": {},
+      "dzen": {
+        "released_at": "2027-01-01T06:01:11.063485+00:00"
+      },
       "tg": {
         "posted_at": "2026-09-28T06:05:34.280696+00:00",
         "url": "https://t.me/asfarm_ru/110"
       }
-    }
+    },
+    "_image_url": "https://nikooolechka.github.io/images/auto-здоровые-зубы-с-первых-д.jpg"
   },
   {
     "title": "Особенности домашнего ухода в период ношения брекетов и после снятия",
@@ -4180,8 +4183,8 @@
         "url": null
       },
       "vk": {
-        "posted_at": null,
-        "url": null
+        "posted_at": "2027-01-01T06:01:17.786516+00:00",
+        "url": "https://vk.com/wall-239602265_120"
       },
       "dzen": {
         "released_at": null
@@ -4785,8 +4788,8 @@
         "url": null
       },
       "tg": {
-        "posted_at": null,
-        "url": null
+        "posted_at": "2027-01-01T06:01:18.946996+00:00",
+        "url": "https://t.me/asfarm_ru/181"
       }
     }
   },

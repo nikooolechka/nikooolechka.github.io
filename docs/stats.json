@@ -1,5 +1,8 @@
 {
   "vk": {
+    "subscribers": 47,
+    "posts": 107,
+    "views": 3083,
     "url": "https://vk.com/asfarm_ru"
   },
   "dzen": {
@@ -17,16 +20,16 @@
   "tg": {
     "subscribers": 106,
     "posts": 157,
-    "views": 11705,
+    "views": 11717,
     "url": "https://t.me/asfarm_ru",
     "wcmp": {
       "subs": {
         "cur": 107.71,
-        "prev": 102.57
+        "prev": 103.43
       },
       "views": {
-        "cur": 11444.14,
-        "prev": 10941.14
+        "cur": 11509.57,
+        "prev": 11017.43
       }
     }
   },
